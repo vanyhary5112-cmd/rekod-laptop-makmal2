@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMK Dato' Zulkifli Muhammad - Rekod Laptop Makmal Komputer 2</title>
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            royal: {
+              600: '#1a56db',
+              700: '#1e429f',
+            },
+            pagebg: '#f3f6fb',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .toast-enter {
+      animation: slideInUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-pagebg text-slate-800 font-sans min-h-screen flex flex-col antialiased">
+
+  <!-- ==================== TOP HEADER BAR ==================== -->
+  <header class="bg-royal-600 text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <!-- School Logo Box (Place logoSMKDZM.png in the same folder as index.html) -->
+        <div class="bg-white p-1.5 rounded-xl shadow-sm shrink-0 w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center overflow-hidden">
+          <img
+            src="logoSMKDZM.png"
+            alt="Logo SMK Dato' Zulkifli Muhammad"
+            class="w-full h-full object-contain"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+          />
+          <svg class="hidden w-7 h-7 text-royal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="12" rx="2" ry="2"></rect>
+            <path d="M2 20h20" stroke-linecap="round"></path>
+            <path d="M9 10l-1.5 1.5L9 13M15 10l1.5 1.5L15 13M12.5 9.5l-1 4" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight leading-tight">
+            SMK DATO' ZULKIFLI MUHAMMAD
+          </h1>
+          <div class="flex flex-wrap items-center gap-2 mt-0.5">
+            <p class="text-xs sm:text-sm text-blue-100">
+              Sistem Rekod Penggunaan Laptop Makmal Komputer 2
+            </p>
+            <span id="makmalBadge" class="hidden inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/20 text-white border border-white/25"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sm:text-right border-t border-white/15 pt-2 sm:border-0 sm:pt-0 flex flex-col sm:items-end gap-1">
+        <div id="liveDate" class="text-sm font-semibold text-white">Memuatkan tarikh...</div>
+        <div id="liveTime" class="text-xs text-blue-100 tabular-nums">--:--:--</div>
+        <div id="connectionBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/15 text-white border border-white/20 mt-0.5 w-fit">
+          <span id="connectionDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="connectionText">Mod Pratonton Tempatan</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1">
+    <div id="previewBanner" class="hidden mb-5 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3.5 text-amber-900 shadow-sm flex items-start justify-between gap-3">
+      <div class="flex items-start gap-3">
+        <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <div class="text-xs sm:text-sm leading-relaxed">
+          <span class="font-bold">Mod Pratonton Tempatan:</span> Tampal URL Web App Google Apps Script untuk <strong>Makmal Komputer 2</strong> ke dalam <code class="bg-amber-100/80 px-1.5 py-0.5 rounded text-xs font-mono">SCRIPT_URL</code> di dalam fail HTML ini.
+        </div>
+      </div>
+      <button
+        type="button"
+        id="btnDismissBanner"
+        aria-label="Tutup notis"
+        class="p-1 rounded-lg text-amber-700 hover:bg-amber-100 transition shrink-0 cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- ========== LEFT COLUMN : BORANG REKOD BARU / EDIT ========== -->
+      <section id="formSection" class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6 transition">
+        <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+          <div class="flex items-center gap-2.5">
+            <svg class="w-5 h-5 text-royal-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
+            <h2 id="formTitle" class="text-base sm:text-lg font-bold text-slate-800">Borang Rekod Baru</h2>
+          </div>
+          <button
+            type="button"
+            id="btnCancelEdit"
+            class="hidden px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer"
+          >
+            Batal Edit
+          </button>
+        </div>
+
+        <!-- Edit Mode Banner -->
+        <div id="editModeBanner" class="hidden mb-4 rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-2.5 text-xs text-royal-700 flex items-center gap-2">
+          <svg class="w-4 h-4 shrink-0 text-royal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+          <span><strong>Mod Kemas Kini Admin:</strong> Anda sedang mengedit tempahan akan datang.</span>
+        </div>
+
+        <form id="recordForm" novalidate class="space-y-4">
+          <div>
+            <label for="namaGuru" class="block text-xs font-semibold text-slate-700 mb-1.5">
+              Nama Guru <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="namaGuru"
+              name="namaGuru"
+              placeholder="Contoh: Cikgu Ahmad bin Ali"
+              autocomplete="off"
+              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:border-royal-600 focus:ring-2 focus:ring-blue-100 outline-none transition"
+            />
+            <p id="errNamaGuru" class="hidden text-xs text-red-600 mt-1"></p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="tarikh" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                Tarikh <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="date"
+                id="tarikh"
+                name="tarikh"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs sm:text-sm text-slate-800 focus:border-royal-600 focus:ring-2 focus:ring-blue-100 outline-none transition"
+              />
+            </div>
+
+            <div>
+              <label for="masaMula" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                Masa Mula <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="time"
+                id="masaMula"
+                name="masaMula"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs sm:text-sm text-slate-800 focus:border-royal-600 focus:ring-2 focus:ring-blue-100 outline-none transition"
+              />
+            </div>
+
+            <div>
+              <label for="masaTamat" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                Masa Tamat <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="time"
+                id="masaTamat"
+                name="masaTamat"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs sm:text-sm text-slate-800 focus:border-royal-600 focus:ring-2 focus:ring-blue-100 outline-none transition"
+              />
+            </div>
+          </div>
+          <p id="errTarikhMasa" class="hidden text-xs text-red-600 -mt-2"></p>
+
+          <div>
+            <label for="tujuan" class="block text-xs font-semibold text-slate-700 mb-1.5">
+              Tujuan / Kelas Penggunaan <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="tujuan"
+              name="tujuan"
+              placeholder="Contoh: PdPc Sains Tahun 5 Bestari / Bengkel DELIMa"
+              autocomplete="off"
+              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:border-royal-600 focus:ring-2 focus:ring-blue-100 outline-none transition"
+            />
+            <p id="errTujuan" class="hidden text-xs text-red-600 mt-1"></p>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-xs font-semibold text-slate-700">
+                Pilih Laptop Digunakan (<span id="selectedCount" class="text-royal-600 font-bold">0</span>/18) <span class="text-red-500">*</span>
+              </label>
+              <div class="flex items-center gap-2 text-xs font-medium">
+                <button
+                  type="button"
+                  id="btnSelectAll"
+                  class="text-royal-600 hover:text-royal-700 hover:underline focus:outline-none py-1 px-1 cursor-pointer"
+                >
+                  Pilih Semua
+                </button>
+                <span class="text-slate-300">|</span>
+                <button
+                  type="button"
+                  id="btnClearAll"
+                  class="text-slate-500 hover:text-slate-700 hover:underline focus:outline-none py-1 px-1 cursor-pointer"
+                >
+                  Kosongkan
+                </button>
+              </div>
+            </div>
+
+            <p id="bookedNotice" class="hidden text-[11px] font-medium text-red-600 mb-2 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-red-500 shrink-0"></span>
+              <span id="bookedNoticeText"></span>
+            </p>
+
+            <div
+              id="laptopGrid"
+              class="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-64 overflow-y-auto custom-scroll p-2.5 rounded-xl border border-slate-200 bg-slate-50/70"
+            ></div>
+            <p id="errLaptop" class="hidden text-xs text-red-600 mt-1.5"></p>
+          </div>
+
+          <button
+            type="submit"
+            id="btnSubmit"
+            class="w-full mt-2 bg-royal-600 hover:bg-royal-700 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-sm py-3 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <svg id="submitIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+            </svg>
+            <svg id="submitSpinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+            <span id="submitText">Simpan Rekod Penggunaan</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- ========== RIGHT COLUMN : STATS + SENARAI REKOD ========== -->
+      <div class="lg:col-span-7 space-y-5">
+
+        <!-- 3 Stat Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-blue-50 text-royal-600 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                <path d="M2 20h20" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-medium text-slate-500">Jumlah Laptop</p>
+              <p class="text-xl font-bold text-slate-800 leading-tight mt-0.5">18 Unit</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-medium text-slate-500">Jumlah Rekod</p>
+              <p id="statTotalRecords" class="text-xl font-bold text-slate-800 leading-tight mt-0.5">0</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-medium text-slate-500">Sedang Digunakan</p>
+              <p id="statActiveSessions" class="text-xl font-bold text-slate-800 leading-tight mt-0.5">0 Sesi</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Card: Senarai Rekod Penggunaan -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+            <div class="flex items-center gap-2.5">
+              <svg class="w-5 h-5 text-royal-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <h2 class="text-base sm:text-lg font-bold text-slate-800">Senarai Rekod Penggunaan</h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                id="btnRefresh"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-50 text-royal-600 hover:bg-blue-100 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <svg id="refreshIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span>Muat Semula</span>
+              </button>
+
+              <!-- Admin Mode Toggle Button -->
+              <button
+                type="button"
+                id="btnAdminToggle"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer"
+              >
+                <svg id="adminLockIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0110 0v4" stroke-linecap="round"></path>
+                </svg>
+                <span id="adminToggleText">Mod Admin</span>
+              </button>
+
+              <!-- Padam Semua (Visible only when Admin Mode is active) -->
+              <button
+                type="button"
+                id="btnDeleteAll"
+                class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-red-50 text-red-600 hover:bg-red-100 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                <span>Padam Semua</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Search Bar -->
+          <div class="relative mt-4 mb-3">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Cari nama guru, tarikh, tujuan, atau nombor laptop..."
+              class="w-full rounded-xl border border-slate-200 bg-slate-50/70 pl-10 pr-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:border-royal-600 focus:ring-2 focus:ring-blue-100 outline-none transition"
+            />
+          </div>
+
+          <!-- Status Filter Tabs -->
+          <div id="filterTabs" class="flex flex-wrap items-center gap-2 mb-5" role="tablist" aria-label="Tapis status rekod">
+            <button
+              type="button"
+              data-filter="all"
+              role="tab"
+              aria-selected="true"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer"
+            >
+              <span>Semua</span>
+              <span data-count="all" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold">0</span>
+            </button>
+
+            <button
+              type="button"
+              data-filter="active"
+              role="tab"
+              aria-selected="false"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer"
+            >
+              <span data-dot="active" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span>Sedang Digunakan</span>
+              <span data-count="active" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold">0</span>
+            </button>
+
+            <button
+              type="button"
+              data-filter="upcoming"
+              role="tab"
+              aria-selected="false"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer"
+            >
+              <span data-dot="upcoming" class="w-1.5 h-1.5 rounded-full bg-royal-600"></span>
+              <span>Akan Datang</span>
+              <span data-count="upcoming" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold">0</span>
+            </button>
+
+            <button
+              type="button"
+              data-filter="ended"
+              role="tab"
+              aria-selected="false"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer"
+            >
+              <span>Tamat</span>
+              <span data-count="ended" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold">0</span>
+            </button>
+          </div>
+
+          <!-- Record List Container -->
+          <div id="recordsContainer" class="space-y-3.5"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== ADMIN PIN MODAL ==================== -->
+  <div
+    id="adminModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="adminModalTitle"
+  >
+    <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 border border-slate-100">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-full bg-blue-50 text-royal-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0110 0v4" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div>
+          <h3 id="adminModalTitle" class="text-base font-bold text-slate-800">Log Masuk Mod Admin</h3>
+          <p class="text-xs text-slate-500">Untuk edit tempahan akan datang &amp; padam rekod</p>
+        </div>
+      </div>
+
+      <form id="adminForm" class="space-y-4 mt-4">
+        <div>
+          <label for="inputAdminPin" class="block text-xs font-semibold text-slate-700 mb-1.5">
+            Masukkan PIN Admin
+          </label>
+          <input
+            type="password"
+            id="inputAdminPin"
+            placeholder="••••••"
+            autocomplete="off"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 tracking-widest focus:border-royal-600 focus:ring-2 focus:ring-blue-100 outline-none transition"
+          />
+          <p id="errAdminPin" class="hidden text-xs text-red-600 mt-1.5"></p>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5">
+          <button
+            type="button"
+            id="btnAdminCancel"
+            class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition cursor-pointer"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            id="btnAdminSubmit"
+            class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-royal-600 hover:bg-royal-700 disabled:opacity-60 transition cursor-pointer"
+          >
+            Buka Mod Admin
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM CONFIRMATION MODAL ==================== -->
+  <div
+    id="confirmModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 border border-slate-100">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-full bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <h3 id="modalTitle" class="text-base font-bold text-slate-800">Sahkan Pemadaman</h3>
+      </div>
+      <p id="modalMessage" class="text-sm text-slate-600 leading-relaxed mb-5">
+        Adakah anda pasti mahu memadam rekod ini?
+      </p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button
+          type="button"
+          id="btnModalCancel"
+          class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition cursor-pointer"
+        >
+          Batal
+        </button>
+        <button
+          type="button"
+          id="btnModalConfirm"
+          class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-red-600 hover:bg-red-700 transition cursor-pointer"
+        >
+          Ya, Padam
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyV4UbyCMpjzHNSFCizK5wQBtc-gF_Ux1b8oy1ysd76gn-yK1GZ8ovC1i5qeiMzqBsZ/exec";
+    const isGoogleSheetsConnected = SCRIPT_URL.startsWith("https://script.google.com/");
+
+    (function () {
+      'use strict';
+
+      // -------------------- CONSTANTS & STATE --------------------
+      const TOTAL_LAPTOPS = 18;
+      const STORAGE_KEY = 'rekod_penggunaan_laptop_makmal2_v1';
+      const LOCAL_PREVIEW_PIN = '123456';
+
+      const HARI_BM = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
+      const BULAN_BM = [
+        'Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun',
+        'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'
+      ];
+
+      let records = [];
+      let selectedLaptops = new Set();
+      let pendingModalAction = null;
+      let isLoadingRecords = false;
+      let isAdmin = false;
+      let adminPin = '';
+      let editingRecordId = null;
+      let activeFilter = 'all';
+
+      // -------------------- DOM ELEMENTS --------------------
+      const makmalBadge = document.getElementById('makmalBadge');
+      const liveDateEl = document.getElementById('liveDate');
+      const liveTimeEl = document.getElementById('liveTime');
+      const connectionDot = document.getElementById('connectionDot');
+      const connectionText = document.getElementById('connectionText');
+      const previewBanner = document.getElementById('previewBanner');
+      const btnDismissBanner = document.getElementById('btnDismissBanner');
+
+      const formSection = document.getElementById('formSection');
+      const formTitle = document.getElementById('formTitle');
+      const editModeBanner = document.getElementById('editModeBanner');
+      const btnCancelEdit = document.getElementById('btnCancelEdit');
+      const recordForm = document.getElementById('recordForm');
+      const inputNamaGuru = document.getElementById('namaGuru');
+      const inputTarikh = document.getElementById('tarikh');
+      const inputMasaMula = document.getElementById('masaMula');
+      const inputMasaTamat = document.getElementById('masaTamat');
+      const inputTujuan = document.getElementById('tujuan');
+      const btnSubmit = document.getElementById('btnSubmit');
+      const submitIcon = document.getElementById('submitIcon');
+      const submitSpinner = document.getElementById('submitSpinner');
+      const submitText = document.getElementById('submitText');
+
+      const errNamaGuru = document.getElementById('errNamaGuru');
+      const errTarikhMasa = document.getElementById('errTarikhMasa');
+      const errTujuan = document.getElementById('errTujuan');
+      const errLaptop = document.getElementById('errLaptop');
+
+      const laptopGrid = document.getElementById('laptopGrid');
+      const selectedCountEl = document.getElementById('selectedCount');
+      const bookedNotice = document.getElementById('bookedNotice');
+      const bookedNoticeText = document.getElementById('bookedNoticeText');
+      const btnSelectAll = document.getElementById('btnSelectAll');
+      const btnClearAll = document.getElementById('btnClearAll');
+
+      const statTotalRecords = document.getElementById('statTotalRecords');
+      const statActiveSessions = document.getElementById('statActiveSessions');
+      const btnRefresh = document.getElementById('btnRefresh');
+      const refreshIcon = document.getElementById('refreshIcon');
+      const btnAdminToggle = document.getElementById('btnAdminToggle');
+      const adminToggleText = document.getElementById('adminToggleText');
+      const btnDeleteAll = document.getElementById('btnDeleteAll');
+      const searchInput = document.getElementById('searchInput');
+      const filterTabsContainer = document.getElementById('filterTabs');
+      const recordsContainer = document.getElementById('recordsContainer');
+
+      const adminModal = document.getElementById('adminModal');
+      const adminForm = document.getElementById('adminForm');
+      const inputAdminPin = document.getElementById('inputAdminPin');
+      const errAdminPin = document.getElementById('errAdminPin');
+      const btnAdminCancel = document.getElementById('btnAdminCancel');
+      const btnAdminSubmit = document.getElementById('btnAdminSubmit');
+
+      const confirmModal = document.getElementById('confirmModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalMessage = document.getElementById('modalMessage');
+      const btnModalCancel = document.getElementById('btnModalCancel');
+      const btnModalConfirm = document.getElementById('btnModalConfirm');
+      const toastContainer = document.getElementById('toastContainer');
+
+      // -------------------- HELPERS --------------------
+
+      function pad2(num) {
+        return String(num).padStart(2, '0');
+      }
+
+      function normalizeTime(timeStr) {
+        if (!timeStr) return '';
+        const parts = String(timeStr).trim().split(':');
+        if (parts.length < 2) return String(timeStr).trim();
+        return `${pad2(Number(parts[0]))}:${pad2(Number(parts[1]))}`;
+      }
+
+      function formatLaptopLabel(num) {
+        return `LAPTOP ${pad2(num)}`;
+      }
+
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatDateBM(isoDate) {
+        if (!isoDate) return '-';
+        const parts = isoDate.split('-');
+        if (parts.length !== 3) return isoDate;
+        const year = Number(parts[0]);
+        const month = Number(parts[1]) - 1;
+        const day = Number(parts[2]);
+        if (month < 0 || month > 11) return isoDate;
+        return `${day} ${BULAN_BM[month]} ${year}`;
+      }
+
+      function formatTimeBM(timeStr) {
+        if (!timeStr) return '-';
+        const [hStr, mStr] = normalizeTime(timeStr).split(':');
+        let h = Number(hStr);
+        const m = mStr || '00';
+        const period = h >= 12 ? 'PTG' : 'PG';
+        h = h % 12;
+        if (h === 0) h = 12;
+        return `${h}:${m} ${period}`;
+      }
+
+      function getSessionStatus(record) {
+        const now = new Date();
+        const todayStr = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
+        const start = normalizeTime(record.masaMula);
+        const end = normalizeTime(record.masaTamat);
+
+        if (record.tarikh < todayStr) return 'ended';
+        if (record.tarikh > todayStr) return 'upcoming';
+
+        const currentTime = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+        if (currentTime >= end) return 'ended';
+        if (currentTime < start) return 'upcoming';
+        return 'active';
+      }
+
+      function getBookedLaptopsMap(tarikh, masaMula, masaTamat, excludeId = null) {
+        const booked = new Map();
+        const start = normalizeTime(masaMula);
+        const end = normalizeTime(masaTamat);
+
+        if (!tarikh || !start || !end || end <= start) {
+          return booked;
+        }
+
+        for (const rec of records) {
+          if (excludeId && rec.id === excludeId) continue;
+          if (rec.tarikh !== tarikh) continue;
+          const recStart = normalizeTime(rec.masaMula);
+          const recEnd = normalizeTime(rec.masaTamat);
+
+          if (start < recEnd && end > recStart) {
+            for (const num of rec.laptops) {
+              if (!booked.has(num)) {
+                booked.set(num, rec);
+              }
+            }
+          }
+        }
+        return booked;
+      }
+
+      function getCurrentFormBookedMap() {
+        return getBookedLaptopsMap(
+          inputTarikh.value,
+          inputMasaMula.value,
+          inputMasaTamat.value,
+          editingRecordId
+        );
+      }
+
+      function normalizeLaptops(rawLaptops) {
+        if (Array.isArray(rawLaptops)) {
+          return rawLaptops
+            .map((item) => {
+              const num = typeof item === 'number' ? item : parseInt(String(item).replace(/\D/g, ''), 10);
+              return Number.isNaN(num) ? null : num;
+            })
+            .filter((n) => n !== null)
+            .sort((a, b) => a - b);
+        }
+        if (typeof rawLaptops === 'string' && rawLaptops.trim()) {
+          return rawLaptops
+            .split(',')
+            .map((s) => parseInt(s.replace(/\D/g, ''), 10))
+            .filter((n) => !Number.isNaN(n))
+            .sort((a, b) => a - b);
+        }
+        return [];
+      }
+
+      function initMakmalBadge() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const makmal = params.get('makmal');
+          if (makmal && makmal.trim()) {
+            makmalBadge.textContent = makmal.trim();
+            makmalBadge.classList.remove('hidden');
+          }
+        } catch (err) {
+          console.error('Gagal membaca parameter URL:', err);
+        }
+      }
+
+      function setDefaultDateTime() {
+        const now = new Date();
+        const oneHourLater = new Date(now.getTime() + 60 * 60 * 1000);
+
+        inputTarikh.value = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
+        inputMasaMula.value = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+        inputMasaTamat.value = `${pad2(oneHourLater.getHours())}:${pad2(oneHourLater.getMinutes())}`;
+      }
+
+      function updateLiveClock() {
+        const now = new Date();
+        const hari = HARI_BM[now.getDay()];
+        const tarikh = now.getDate();
+        const bulan = BULAN_BM[now.getMonth()];
+        const tahun = now.getFullYear();
+
+        let jam = now.getHours();
+        const minit = pad2(now.getMinutes());
+        const saat = pad2(now.getSeconds());
+        const period = jam >= 12 ? 'PTG' : 'PG';
+        jam = jam % 12;
+        if (jam === 0) jam = 12;
+
+        liveDateEl.textContent = `${hari}, ${tarikh} ${bulan} ${tahun}`;
+        liveTimeEl.textContent = `${jam}:${minit}:${saat} ${period}`;
+      }
+
+      // -------------------- FILTER TABS UI --------------------
+
+      function updateFilterTabsUI(counts) {
+        const buttons = filterTabsContainer.querySelectorAll('[data-filter]');
+        buttons.forEach((btn) => {
+          const key = btn.dataset.filter;
+          const isSelected = key === activeFilter;
+          btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+
+          const activeClasses = {
+            all: 'bg-royal-600 text-white border-royal-600 shadow-sm',
+            active: 'bg-emerald-600 text-white border-emerald-600 shadow-sm',
+            upcoming: 'bg-royal-600 text-white border-royal-600 shadow-sm',
+            ended: 'bg-slate-700 text-white border-slate-700 shadow-sm',
+          };
+
+          const baseClass = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer';
+          btn.className = isSelected
+            ? `${baseClass} ${activeClasses[key]}`
+            : `${baseClass} bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100`;
+
+          const countEl = btn.querySelector(`[data-count="${key}"]`);
+          if (countEl) {
+            countEl.textContent = counts[key] ?? 0;
+            countEl.className = isSelected
+              ? 'px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-white/20 text-white'
+              : 'px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-slate-200/80 text-slate-600';
+          }
+
+          const dotEl = btn.querySelector(`[data-dot="${key}"]`);
+          if (dotEl) {
+            const defaultDotColor = key === 'active' ? 'bg-emerald-500' : 'bg-royal-600';
+            dotEl.className = `w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : defaultDotColor}`;
+          }
+        });
+      }
+
+      filterTabsContainer.addEventListener('click', (e) => {
+        const tabBtn = e.target.closest('[data-filter]');
+        if (!tabBtn) return;
+        activeFilter = tabBtn.dataset.filter;
+        renderStatsAndRecords();
+      });
+
+      // -------------------- ADMIN MODE & EDIT MODE --------------------
+
+      function updateAdminUI() {
+        if (isAdmin) {
+          btnAdminToggle.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer';
+          adminToggleText.textContent = 'Admin Aktif (Log Keluar)';
+          btnDeleteAll.classList.remove('hidden');
+        } else {
+          btnAdminToggle.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+          adminToggleText.textContent = 'Mod Admin';
+          btnDeleteAll.classList.add('hidden');
+          if (editingRecordId) {
+            exitEditMode();
+          }
+        }
+        renderStatsAndRecords();
+      }
+
+      function openAdminModal() {
+        inputAdminPin.value = '';
+        errAdminPin.textContent = '';
+        errAdminPin.classList.add('hidden');
+        adminModal.classList.remove('hidden');
+        setTimeout(() => inputAdminPin.focus(), 50);
+      }
+
+      function closeAdminModal() {
+        adminModal.classList.add('hidden');
+      }
+
+      btnAdminToggle.addEventListener('click', () => {
+        if (isAdmin) {
+          isAdmin = false;
+          adminPin = '';
+          updateAdminUI();
+          showToast('Mod Admin telah ditutup.', 'info');
+        } else {
+          openAdminModal();
+        }
+      });
+
+      btnAdminCancel.addEventListener('click', closeAdminModal);
+      adminModal.addEventListener('click', (e) => {
+        if (e.target === adminModal) closeAdminModal();
+      });
+
+      adminForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const enteredPin = inputAdminPin.value.trim();
+
+        if (!enteredPin) {
+          errAdminPin.textContent = 'Sila masukkan PIN Admin.';
+          errAdminPin.classList.remove('hidden');
+          return;
+        }
+
+        errAdminPin.classList.add('hidden');
+        btnAdminSubmit.disabled = true;
+        btnAdminSubmit.textContent = 'Menyemak...';
+
+        try {
+          if (isGoogleSheetsConnected) {
+            await postToGoogleSheets({ action: 'verifyAdmin', adminPin: enteredPin });
+          } else if (enteredPin !== LOCAL_PREVIEW_PIN) {
+            throw new Error('PIN Admin tidak sah (Pratonton: 123456).');
+          }
+
+          isAdmin = true;
+          adminPin = enteredPin;
+          closeAdminModal();
+          updateAdminUI();
+          showToast('Mod Admin berjaya dibuka!', 'success');
+        } catch (err) {
+          errAdminPin.textContent = err.message || 'PIN Admin tidak sah.';
+          errAdminPin.classList.remove('hidden');
+        } finally {
+          btnAdminSubmit.disabled = false;
+          btnAdminSubmit.textContent = 'Buka Mod Admin';
+        }
+      });
+
+      function enterEditMode(rec) {
+        editingRecordId = rec.id;
+        clearFormErrors();
+
+        inputNamaGuru.value = rec.namaGuru;
+        inputTarikh.value = rec.tarikh;
+        inputMasaMula.value = normalizeTime(rec.masaMula);
+        inputMasaTamat.value = normalizeTime(rec.masaTamat);
+        inputTujuan.value = rec.tujuan;
+        selectedLaptops = new Set(rec.laptops);
+
+        formTitle.textContent = 'Kemas Kini Tempahan';
+        submitText.textContent = 'Simpan Perubahan';
+        editModeBanner.classList.remove('hidden');
+        btnCancelEdit.classList.remove('hidden');
+        formSection.classList.add('ring-2', 'ring-royal-600/30');
+
+        renderLaptopGrid();
+        formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function exitEditMode() {
+        editingRecordId = null;
+        clearFormErrors();
+
+        inputNamaGuru.value = '';
+        inputTujuan.value = '';
+        selectedLaptops.clear();
+        setDefaultDateTime();
+
+        formTitle.textContent = 'Borang Rekod Baru';
+        submitText.textContent = 'Simpan Rekod Penggunaan';
+        editModeBanner.classList.add('hidden');
+        btnCancelEdit.classList.add('hidden');
+        formSection.classList.remove('ring-2', 'ring-royal-600/30');
+
+        renderLaptopGrid();
+      }
+
+      btnCancelEdit.addEventListener('click', exitEditMode);
+
+      // -------------------- CONNECTION STATUS UI --------------------
+
+      function initConnectionUI() {
+        if (isGoogleSheetsConnected) {
+          connectionDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+          connectionText.textContent = 'Disambung ke Google Sheets';
+          previewBanner.classList.add('hidden');
+        } else {
+          connectionDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+          connectionText.textContent = 'Mod Pratonton Tempatan';
+          previewBanner.classList.remove('hidden');
+        }
+      }
+
+      btnDismissBanner.addEventListener('click', () => {
+        previewBanner.classList.add('hidden');
+      });
+
+      function setSubmitLoading(loading) {
+        btnSubmit.disabled = loading;
+        submitIcon.classList.toggle('hidden', loading);
+        submitSpinner.classList.toggle('hidden', !loading);
+        if (loading) {
+          submitText.textContent = editingRecordId ? 'Mengemas kini...' : 'Menyimpan...';
+        } else {
+          submitText.textContent = editingRecordId ? 'Simpan Perubahan' : 'Simpan Rekod Penggunaan';
+        }
+      }
+
+      function setRefreshLoading(loading) {
+        btnRefresh.disabled = loading;
+        refreshIcon.classList.toggle('animate-spin', loading);
+      }
+
+      // -------------------- STORAGE (GOOGLE SHEETS + LOCALSTORAGE FALLBACK) --------------------
+
+      function loadLocalRecords() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          console.error('Gagal memuatkan rekod dari localStorage:', err);
+          return [];
+        }
+      }
+
+      function saveLocalRecords() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        } catch (err) {
+          console.error('Gagal menyimpan rekod ke localStorage:', err);
+          showToast('Ralat menyimpan data ke pelayar.', 'error');
+        }
+      }
+
+      async function loadRecords(showSuccessToast = false) {
+        if (!isGoogleSheetsConnected) {
+          records = loadLocalRecords();
+          renderStatsAndRecords();
+          renderLaptopGrid();
+          if (showSuccessToast) {
+            showToast('Senarai rekod tempatan dimuat semula.', 'info');
+          }
+          return;
+        }
+
+        isLoadingRecords = true;
+        setRefreshLoading(true);
+        renderLoadingState();
+
+        try {
+          const response = await fetch(SCRIPT_URL, { method: 'GET', redirect: 'follow' });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const data = await response.json();
+          if (data && data.status === 'success' && Array.isArray(data.records)) {
+            records = data.records.map((rec) => ({
+              id: String(rec.id || ''),
+              namaGuru: String(rec.namaGuru || ''),
+              tarikh: String(rec.tarikh || ''),
+              masaMula: normalizeTime(rec.masaMula || ''),
+              masaTamat: normalizeTime(rec.masaTamat || ''),
+              tujuan: String(rec.tujuan || ''),
+              laptops: normalizeLaptops(rec.laptops),
+            }));
+            if (showSuccessToast) {
+              showToast('Senarai rekod berjaya dimuat semula dari Google Sheets.', 'success');
+            }
+          } else {
+            throw new Error(data?.message || 'Format respons tidak sah.');
+          }
+        } catch (err) {
+          console.error('Ralat memuatkan rekod dari Google Sheets:', err);
+          showToast('Gagal memuatkan rekod dari Google Sheets. Sila semak sambungan internet atau URL skrip.', 'error');
+        } finally {
+          isLoadingRecords = false;
+          setRefreshLoading(false);
+          renderStatsAndRecords();
+          renderLaptopGrid();
+        }
+      }
+
+      async function postToGoogleSheets(payload) {
+        const response = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8',
+          },
+          body: JSON.stringify(payload),
+        });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const data = await response.json();
+        if (!data || data.status !== 'success') {
+          throw new Error(data?.message || 'Operasi Google Sheets gagal.');
+        }
+        return data;
+      }
+
+      function renderLoadingState() {
+        recordsContainer.innerHTML = `
+          <div class="py-12 px-4 text-center rounded-xl border border-dashed border-slate-200 bg-slate-50/50">
+            <svg class="w-8 h-8 text-royal-600 animate-spin mx-auto mb-3" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+            <p class="text-sm font-semibold text-slate-600">Memuatkan rekod dari Google Sheets...</p>
+            <p class="text-xs text-slate-400 mt-1">Sila tunggu sebentar.</p>
+          </div>
+        `;
+      }
+
+      // -------------------- TOAST NOTIFICATIONS --------------------
+
+      function showToast(message, type = 'success') {
+        const toast = document.createElement('div');
+        const bgClass = type === 'error'
+          ? 'bg-red-600 text-white'
+          : type === 'info'
+          ? 'bg-slate-800 text-white'
+          : 'bg-emerald-600 text-white';
+
+        toast.className = `toast-enter pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-sm font-medium ${bgClass}`;
+        toast.innerHTML = `
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            ${
+              type === 'error'
+                ? '<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />'
+                : '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />'
+            }
+          </svg>
+          <span>${escapeHTML(message)}</span>
+        `;
+
+        toastContainer.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          toast.style.transition = 'all 0.2s ease';
+          setTimeout(() => toast.remove(), 220);
+        }, 2800);
+      }
+
+      // -------------------- CUSTOM CONFIRMATION MODAL --------------------
+
+      function openConfirmModal(title, message, onConfirm) {
+        modalTitle.textContent = title;
+        modalMessage.textContent = message;
+        pendingModalAction = onConfirm;
+        confirmModal.classList.remove('hidden');
+      }
+
+      function closeConfirmModal() {
+        confirmModal.classList.add('hidden');
+        pendingModalAction = null;
+      }
+
+      btnModalCancel.addEventListener('click', closeConfirmModal);
+      btnModalConfirm.addEventListener('click', () => {
+        if (typeof pendingModalAction === 'function') {
+          pendingModalAction();
+        }
+        closeConfirmModal();
+      });
+      confirmModal.addEventListener('click', (e) => {
+        if (e.target === confirmModal) closeConfirmModal();
+      });
+
+      // -------------------- LAPTOP SELECTOR GRID (WITH DOUBLE-BOOKING LOCK) --------------------
+
+      function renderLaptopGrid() {
+        const bookedMap = getCurrentFormBookedMap();
+
+        for (const num of Array.from(selectedLaptops)) {
+          if (bookedMap.has(num)) {
+            selectedLaptops.delete(num);
+          }
+        }
+
+        if (bookedMap.size > 0) {
+          bookedNoticeText.textContent = `${bookedMap.size} unit sedang digunakan / ditempah pada tarikh & masa ini dan tidak boleh dipilih.`;
+          bookedNotice.classList.remove('hidden');
+        } else {
+          bookedNotice.classList.add('hidden');
+        }
+
+        laptopGrid.innerHTML = '';
+
+        for (let i = 1; i <= TOTAL_LAPTOPS; i++) {
+          const label = formatLaptopLabel(i);
+          const conflictRec = bookedMap.get(i);
+          const isBooked = Boolean(conflictRec);
+          const isSelected = !isBooked && selectedLaptops.has(i);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.laptop = i;
+          btn.disabled = isBooked;
+          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+
+          if (isBooked) {
+            btn.title = `Digunakan oleh ${conflictRec.namaGuru} (${formatTimeBM(conflictRec.masaMula)} – ${formatTimeBM(conflictRec.masaTamat)})`;
+            btn.className = 'relative flex flex-col items-center justify-center gap-0.5 py-2 px-1.5 rounded-xl border border-red-200 bg-red-50/80 text-red-400 cursor-not-allowed opacity-85';
+            btn.innerHTML = `
+              <svg class="w-4 h-4 text-red-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                <path d="M2 20h20" stroke-linecap="round"></path>
+              </svg>
+              <span class="text-[10px] font-bold tracking-tight leading-none line-through">${label}</span>
+              <span class="text-[9px] font-semibold text-red-600 leading-none mt-0.5">Digunakan</span>
+            `;
+          } else {
+            btn.className = isSelected
+              ? 'relative flex flex-col items-center justify-center gap-1 py-2.5 px-1.5 rounded-xl border-2 border-royal-600 bg-royal-600 text-white shadow-sm transition cursor-pointer'
+              : 'relative flex flex-col items-center justify-center gap-1 py-2.5 px-1.5 rounded-xl border border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:bg-blue-50/40 transition cursor-pointer';
+
+            btn.innerHTML = `
+              ${
+                isSelected
+                  ? `<span class="absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-white text-royal-600 flex items-center justify-center">
+                       <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                         <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                       </svg>
+                     </span>`
+                  : ''
+              }
+              <svg class="w-4 h-4 ${isSelected ? 'text-white' : 'text-slate-400'}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                <path d="M2 20h20" stroke-linecap="round"></path>
+              </svg>
+              <span class="text-[10px] font-bold tracking-tight leading-none">${label}</span>
+            `;
+
+            btn.addEventListener('click', () => {
+              if (selectedLaptops.has(i)) {
+                selectedLaptops.delete(i);
+              } else {
+                selectedLaptops.add(i);
+              }
+              errLaptop.classList.add('hidden');
+              renderLaptopGrid();
+            });
+          }
+
+          laptopGrid.appendChild(btn);
+        }
+
+        selectedCountEl.textContent = selectedLaptops.size;
+      }
+
+      btnSelectAll.addEventListener('click', () => {
+        const bookedMap = getCurrentFormBookedMap();
+        let added = 0;
+
+        for (let i = 1; i <= TOTAL_LAPTOPS; i++) {
+          if (!bookedMap.has(i)) {
+            selectedLaptops.add(i);
+            added++;
+          }
+        }
+
+        if (added === 0) {
+          showToast(`Semua ${TOTAL_LAPTOPS} unit laptop sedang digunakan pada masa ini.`, 'error');
+        } else {
+          errLaptop.classList.add('hidden');
+        }
+        renderLaptopGrid();
+      });
+
+      btnClearAll.addEventListener('click', () => {
+        selectedLaptops.clear();
+        renderLaptopGrid();
+      });
+
+      [inputTarikh, inputMasaMula, inputMasaTamat].forEach((el) => {
+        el.addEventListener('change', () => {
+          errTarikhMasa.classList.add('hidden');
+          renderLaptopGrid();
+        });
+      });
+
+      // -------------------- FORM VALIDATION & SUBMISSION --------------------
+
+      function clearFormErrors() {
+        [errNamaGuru, errTarikhMasa, errTujuan, errLaptop].forEach((el) => {
+          el.textContent = '';
+          el.classList.add('hidden');
+        });
+      }
+
+      recordForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearFormErrors();
+
+        const namaGuru = inputNamaGuru.value.trim();
+        const tarikh = inputTarikh.value;
+        const masaMula = normalizeTime(inputMasaMula.value);
+        const masaTamat = normalizeTime(inputMasaTamat.value);
+        const tujuan = inputTujuan.value.trim();
+
+        let isValid = true;
+
+        if (!namaGuru) {
+          errNamaGuru.textContent = 'Sila masukkan nama guru.';
+          errNamaGuru.classList.remove('hidden');
+          isValid = false;
+        }
+
+        if (!tarikh || !masaMula || !masaTamat) {
+          errTarikhMasa.textContent = 'Sila lengkapkan tarikh, masa mula, dan masa tamat.';
+          errTarikhMasa.classList.remove('hidden');
+          isValid = false;
+        } else if (masaTamat <= masaMula) {
+          errTarikhMasa.textContent = 'Masa tamat mestilah selepas masa mula.';
+          errTarikhMasa.classList.remove('hidden');
+          isValid = false;
+        }
+
+        if (!tujuan) {
+          errTujuan.textContent = 'Sila nyatakan tujuan atau kelas penggunaan.';
+          errTujuan.classList.remove('hidden');
+          isValid = false;
+        }
+
+        if (selectedLaptops.size === 0) {
+          errLaptop.textContent = 'Sila pilih sekurang-kurangnya satu unit laptop yang tersedia.';
+          errLaptop.classList.remove('hidden');
+          isValid = false;
+        } else {
+          const bookedMap = getBookedLaptopsMap(tarikh, masaMula, masaTamat, editingRecordId);
+          const conflicts = Array.from(selectedLaptops)
+            .filter((num) => bookedMap.has(num))
+            .sort((a, b) => a - b);
+
+          if (conflicts.length > 0) {
+            errLaptop.textContent = `Laptop berikut sedang digunakan pada masa ini: ${conflicts.map(formatLaptopLabel).join(', ')}.`;
+            errLaptop.classList.remove('hidden');
+            renderLaptopGrid();
+            isValid = false;
+          }
+        }
+
+        if (!isValid) return;
+
+        const sortedLaptops = Array.from(selectedLaptops).sort((a, b) => a - b);
+
+        // --- UPDATE EXISTING UPCOMING BOOKING (ADMIN) ---
+        if (editingRecordId) {
+          if (!isAdmin) {
+            showToast('Mod Admin diperlukan untuk mengemas kini tempahan.', 'error');
+            exitEditMode();
+            return;
+          }
+
+          const updatedRecord = {
+            id: editingRecordId,
+            namaGuru,
+            tarikh,
+            masaMula,
+            masaTamat,
+            tujuan,
+            laptops: sortedLaptops,
+          };
+
+          if (isGoogleSheetsConnected) {
+            setSubmitLoading(true);
+            try {
+              await postToGoogleSheets({
+                action: 'update',
+                adminPin,
+                ...updatedRecord,
+              });
+              records = records.map((r) => (r.id === editingRecordId ? updatedRecord : r));
+              exitEditMode();
+              renderStatsAndRecords();
+              showToast('Tempahan berjaya dikemas kini di Google Sheets!', 'success');
+            } catch (err) {
+              console.error('Ralat mengemas kini rekod:', err);
+              showToast(err.message || 'Gagal mengemas kini tempahan.', 'error');
+            } finally {
+              setSubmitLoading(false);
+            }
+          } else {
+            records = records.map((r) => (r.id === editingRecordId ? updatedRecord : r));
+            saveLocalRecords();
+            exitEditMode();
+            renderStatsAndRecords();
+            showToast('Tempahan berjaya dikemas kini (Mod Pratonton Tempatan)!', 'success');
+          }
+          return;
+        }
+
+        // --- ADD NEW RECORD ---
+        const newRecord = {
+          id: `REC-${Date.now()}`,
+          namaGuru,
+          tarikh,
+          masaMula,
+          masaTamat,
+          tujuan,
+          laptops: sortedLaptops,
+        };
+
+        if (isGoogleSheetsConnected) {
+          setSubmitLoading(true);
+          try {
+            await postToGoogleSheets({
+              action: 'add',
+              ...newRecord,
+            });
+            records.unshift(newRecord);
+            activeFilter = 'all';
+            inputNamaGuru.value = '';
+            inputTujuan.value = '';
+            selectedLaptops.clear();
+            setDefaultDateTime();
+            renderLaptopGrid();
+            renderStatsAndRecords();
+            showToast('Rekod berjaya disimpan ke Google Sheets!', 'success');
+          } catch (err) {
+            console.error('Ralat menyimpan ke Google Sheets:', err);
+            showToast('Gagal menyimpan rekod ke Google Sheets. Sila cuba lagi.', 'error');
+          } finally {
+            setSubmitLoading(false);
+          }
+        } else {
+          records.unshift(newRecord);
+          saveLocalRecords();
+          activeFilter = 'all';
+          inputNamaGuru.value = '';
+          inputTujuan.value = '';
+          selectedLaptops.clear();
+          setDefaultDateTime();
+          renderLaptopGrid();
+          renderStatsAndRecords();
+          showToast('Rekod berjaya disimpan (Mod Pratonton Tempatan)!', 'success');
+        }
+      });
+
+      // -------------------- STATS & RECORD LIST RENDERING --------------------
+
+      function renderStatusBadge(status) {
+        if (status === 'active') {
+          return `
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              Sedang Digunakan
+            </span>
+          `;
+        }
+        if (status === 'ended') {
+          return `
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+              <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              Tamat
+            </span>
+          `;
+        }
+        return `
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-royal-600 border border-blue-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-royal-600"></span>
+            Akan Datang
+          </span>
+        `;
+      }
+
+      function renderStatsAndRecords() {
+        if (isLoadingRecords) return;
+
+        const counts = {
+          all: records.length,
+          active: 0,
+          upcoming: 0,
+          ended: 0,
+        };
+
+        for (const rec of records) {
+          const status = getSessionStatus(rec);
+          if (counts[status] !== undefined) {
+            counts[status]++;
+          }
+        }
+
+        statTotalRecords.textContent = counts.all;
+        statActiveSessions.textContent = `${counts.active} Sesi`;
+        updateFilterTabsUI(counts);
+
+        btnDeleteAll.disabled = records.length === 0;
+
+        const query = searchInput.value.trim().toLowerCase();
+        const filtered = records.filter((rec) => {
+          if (activeFilter !== 'all' && getSessionStatus(rec) !== activeFilter) {
+            return false;
+          }
+          if (!query) return true;
+          const laptopLabels = rec.laptops.map(formatLaptopLabel).join(' ').toLowerCase();
+          const dateBM = formatDateBM(rec.tarikh).toLowerCase();
+          return (
+            rec.namaGuru.toLowerCase().includes(query) ||
+            rec.tujuan.toLowerCase().includes(query) ||
+            rec.tarikh.toLowerCase().includes(query) ||
+            dateBM.includes(query) ||
+            laptopLabels.includes(query)
+          );
+        });
+
+        if (filtered.length === 0) {
+          const emptySubtext = query
+            ? 'Cuba kata kunci carian atau tab penapis yang lain.'
+            : activeFilter !== 'all'
+            ? 'Tiada rekod buat masa ini dalam kategori yang dipilih.'
+            : 'Sila isi borang di sebelah untuk menambah rekod baru.';
+
+          recordsContainer.innerHTML = `
+            <div class="py-12 px-4 text-center rounded-xl border border-dashed border-slate-200 bg-slate-50/50">
+              <svg class="w-12 h-12 text-slate-300 mx-auto mb-3" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/>
+              </svg>
+              <p class="text-sm font-semibold text-slate-600">Tiada rekod penggunaan ditemui.</p>
+              <p class="text-xs text-slate-400 mt-1">${emptySubtext}</p>
+            </div>
+          `;
+          return;
+        }
+
+        recordsContainer.innerHTML = filtered
+          .map((rec) => {
+            const status = getSessionStatus(rec);
+            const isEnded = status === 'ended';
+            const isUpcoming = status === 'upcoming';
+
+            const laptopPillsHTML = rec.laptops
+              .map(
+                (num) => `
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold ${
+                    isEnded
+                      ? 'bg-slate-100 text-slate-600 border border-slate-200'
+                      : 'bg-blue-50 text-royal-600 border border-blue-100'
+                  }">
+                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                      <path d="M2 20h20" stroke-linecap="round"></path>
+                    </svg>
+                    ${formatLaptopLabel(num)}
+                  </span>
+                `
+              )
+              .join('');
+
+            const adminActionsHTML = isAdmin
+              ? `
+                <div class="flex items-center gap-1 shrink-0">
+                  ${
+                    isUpcoming
+                      ? `<button
+                           type="button"
+                           data-edit-id="${rec.id}"
+                           title="Edit tempahan akan datang"
+                           aria-label="Edit tempahan ${escapeHTML(rec.namaGuru)}"
+                           class="p-2 rounded-lg text-slate-400 hover:text-royal-600 hover:bg-blue-50 transition cursor-pointer"
+                         >
+                           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                             <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                           </svg>
+                         </button>`
+                      : ''
+                  }
+                  <button
+                    type="button"
+                    data-delete-id="${rec.id}"
+                    title="Padam rekod ini"
+                    aria-label="Padam rekod ${escapeHTML(rec.namaGuru)}"
+                    class="p-2 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition cursor-pointer"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                  </button>
+                </div>
+              `
+              : '';
+
+            return `
+              <article class="rounded-xl border ${
+                isEnded ? 'border-slate-200/70 bg-slate-50/40' : 'border-slate-200/90 bg-white'
+              } hover:border-blue-200 hover:shadow-sm transition p-4">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="text-sm sm:text-base font-bold ${
+                        isEnded ? 'text-slate-600' : 'text-slate-800'
+                      } truncate">
+                        ${escapeHTML(rec.namaGuru)}
+                      </h3>
+                      ${renderStatusBadge(status)}
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                      ${escapeHTML(rec.tujuan)}
+                    </p>
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-xs text-slate-500">
+                      <span class="inline-flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                          <path d="M16 2v4M8 2v4M3 10h18" stroke-linecap="round"></path>
+                        </svg>
+                        ${formatDateBM(rec.tarikh)}
+                      </span>
+                      <span class="inline-flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <circle cx="12" cy="12" r="9"></circle>
+                          <path d="M12 7v5l3 2" stroke-linecap="round"></path>
+                        </svg>
+                        ${formatTimeBM(rec.masaMula)} – ${formatTimeBM(rec.masaTamat)}
+                      </span>
+                    </div>
+                  </div>
+
+                  ${adminActionsHTML}
+                </div>
+
+                <div class="mt-3.5 pt-3 border-t border-slate-100">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                      Senarai Laptop Digunakan
+                    </span>
+                    <span class="text-xs font-bold ${
+                      isEnded ? 'text-slate-600 bg-slate-100' : 'text-royal-600 bg-blue-50'
+                    } px-2 py-0.5 rounded-md">
+                      ${rec.laptops.length} Unit
+                    </span>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${laptopPillsHTML}
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      // -------------------- EVENT LISTENERS --------------------
+
+      searchInput.addEventListener('input', renderStatsAndRecords);
+
+      btnRefresh.addEventListener('click', () => {
+        loadRecords(true);
+      });
+
+      recordsContainer.addEventListener('click', (e) => {
+        const editBtn = e.target.closest('[data-edit-id]');
+        if (editBtn && isAdmin) {
+          const id = editBtn.dataset.editId;
+          const targetRec = records.find((r) => r.id === id);
+          if (targetRec && getSessionStatus(targetRec) === 'upcoming') {
+            enterEditMode(targetRec);
+          } else {
+            showToast('Hanya tempahan Akan Datang boleh diedit.', 'info');
+            renderStatsAndRecords();
+          }
+          return;
+        }
+
+        const deleteBtn = e.target.closest('[data-delete-id]');
+        if (!deleteBtn || !isAdmin) return;
+
+        const id = deleteBtn.dataset.deleteId;
+        const targetRec = records.find((r) => r.id === id);
+        if (!targetRec) return;
+
+        openConfirmModal(
+          'Padam Rekod',
+          `Adakah anda pasti mahu memadam rekod penggunaan oleh ${targetRec.namaGuru}?`,
+          async () => {
+            if (isGoogleSheetsConnected) {
+              try {
+                await postToGoogleSheets({ action: 'delete', id, adminPin });
+                records = records.filter((r) => r.id !== id);
+                if (editingRecordId === id) exitEditMode();
+                renderStatsAndRecords();
+                renderLaptopGrid();
+                showToast('Rekod telah dipadam daripada Google Sheets.', 'info');
+              } catch (err) {
+                console.error('Ralat memadam rekod:', err);
+                showToast(err.message || 'Gagal memadam rekod daripada Google Sheets.', 'error');
+              }
+            } else {
+              records = records.filter((r) => r.id !== id);
+              saveLocalRecords();
+              if (editingRecordId === id) exitEditMode();
+              renderStatsAndRecords();
+              renderLaptopGrid();
+              showToast('Rekod telah dipadam.', 'info');
+            }
+          }
+        );
+      });
+
+      btnDeleteAll.addEventListener('click', () => {
+        if (!isAdmin || records.length === 0) return;
+        openConfirmModal(
+          'Padam Semua Rekod',
+          `Adakah anda pasti mahu memadam kesemua ${records.length} rekod penggunaan? Tindakan ini tidak boleh dibatalkan.`,
+          async () => {
+            if (isGoogleSheetsConnected) {
+              try {
+                await postToGoogleSheets({ action: 'clearAll', adminPin });
+                records = [];
+                if (editingRecordId) exitEditMode();
+                renderStatsAndRecords();
+                renderLaptopGrid();
+                showToast('Semua rekod telah dipadam daripada Google Sheets.', 'info');
+              } catch (err) {
+                console.error('Ralat memadam semua rekod:', err);
+                showToast(err.message || 'Gagal memadam semua rekod daripada Google Sheets.', 'error');
+              }
+            } else {
+              records = [];
+              saveLocalRecords();
+              if (editingRecordId) exitEditMode();
+              renderStatsAndRecords();
+              renderLaptopGrid();
+              showToast('Semua rekod telah dipadam.', 'info');
+            }
+          }
+        );
+      });
+
+      // -------------------- INITIALIZATION --------------------
+
+      function init() {
+        initMakmalBadge();
+        initConnectionUI();
+        setDefaultDateTime();
+        updateLiveClock();
+        updateFilterTabsUI({ all: 0, active: 0, upcoming: 0, ended: 0 });
+        setInterval(() => {
+          updateLiveClock();
+          if (new Date().getSeconds() === 0) {
+            renderStatsAndRecords();
+            renderLaptopGrid();
+          }
+        }, 1000);
+
+        renderLaptopGrid();
+        loadRecords(false);
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
